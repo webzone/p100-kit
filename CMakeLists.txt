@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(p100_kit VERSION 0.1.0 LANGUAGES CXX)
+project(p100_kit VERSION 0.2.0 LANGUAGES CXX)
 
 option(P100_KIT_BUILD_TESTS "Build standalone Tesla P100 (sm_60) CUDA verification tests" OFF)
 option(P100_KIT_BUILD_BENCH "Build standalone Tesla P100 (sm_60) CUDA microbenchmarks" OFF)
@@ -32,7 +32,7 @@ endif()
 
 if(P100_KIT_BUILD_TESTS)
     enable_testing()
-    foreach(t test_primitives test_gemm_epilogue test_gguf_xmad_mmvq test_planar_hfma2 test_hfma2_attn)
+    foreach(t test_primitives test_gemm_epilogue test_gguf_xmad_mmvq test_planar_hfma2 test_hfma2_attn test_gguf_iq_xmad test_q8_inplace_and_q4_df2)
         add_executable(p100_${t} tests/${t}.cu)
         set_target_properties(p100_${t} PROPERTIES
             CUDA_ARCHITECTURES "${CMAKE_CUDA_ARCHITECTURES}"
