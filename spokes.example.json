@@ -1,0 +1,28 @@
+{
+  "spokes": [
+    {
+      "name": "strata-p100",
+      "repo_path": "../strata-p100",
+      "dest_rel": "engine/include/p100_kit",
+      "verifier_rel": "tools/verify_p100_kit.py"
+    },
+    {
+      "name": "inkling2-p100",
+      "repo_path": "../inkling2-p100",
+      "dest_rel": "third_party/p100_kit",
+      "verifier_rel": "tools/verify_p100_kit.py"
+    },
+    {
+      "name": "llama-p100",
+      "repo_path": "../llama-p100",
+      "dest_rel": "ggml/src/ggml-cuda/p100_kit",
+      "verifier_rel": "scripts/verify_p100_kit.py"
+    },
+    {
+      "name": "vllm-p100",
+      "repo_path": "../vllm-p100",
+      "dest_rel": "csrc/third_party/p100_kit",
+      "verifier_rel": "tools/verify_p100_kit.py"
+    }
+  ]
+}
